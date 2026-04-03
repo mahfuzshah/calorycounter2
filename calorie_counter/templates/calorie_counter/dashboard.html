@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Dashboard</h2>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Daily Calorie Summary</h5>
+                <p><strong>BMR:</strong> {{ bmr }} calories</p>
+                <p><strong>Total Consumed Today:</strong> {{ total_consumed }} calories</p>
+                <p><strong>Remaining:</strong> {{ remaining }} calories</p>
+            </div>
+        </div>
+        <a href="{% url 'calorie_counter:add_entry' %}" class="btn btn-primary mb-4">Add Calorie Entry</a>
+        <h3>Today's Entries</h3>
+        {% if entries %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Food Item</th>
+                        <th>Calories Consumed</th>
+                        <th>Time</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in entries %}
+                        <tr>
+                            <td>{{ entry.food_item }}</td>
+                            <td>{{ entry.calories_consumed }}</td>
+                            <td>{{ entry.time }}</td>
+                            <td>
+                                <a href="{% url 'calorie_counter:update_entry' entry.pk %}" class="btn btn-sm btn-primary">Edit</a>
+                                <a href="{% url 'calorie_counter:delete_entry' entry.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No entries for today.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
